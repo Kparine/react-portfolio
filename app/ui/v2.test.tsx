@@ -8,7 +8,6 @@ import ResumePage from './ResumePage';
 import WorkPage from './WorkPage';
 import { caseStudies } from './content';
 import { v2Meta } from './meta';
-import { V2_HOME } from './paths';
 
 afterEach(cleanup);
 
@@ -18,7 +17,7 @@ function renderAt(path: string, ui: ReactNode) {
 
 describe('Work page', () => {
   it('lists every case study as a radio, with the first selected', () => {
-    renderAt('/v2', <WorkPage />);
+    renderAt('/', <WorkPage />);
     const radios = screen.getAllByRole('radio');
     expect(radios).toHaveLength(caseStudies.length);
     expect((radios[0] as HTMLInputElement).checked).toBe(true);
@@ -28,7 +27,7 @@ describe('Work page', () => {
   });
 
   it('selects a project by click', () => {
-    renderAt('/v2', <WorkPage />);
+    renderAt('/', <WorkPage />);
     const second = screen.getAllByRole<HTMLInputElement>('radio')[1];
     if (!second) throw new Error('expected two projects');
     fireEvent.click(second);
@@ -36,7 +35,7 @@ describe('Work page', () => {
   });
 
   it('renders every summary and case-study link in the HTML, so they work without JavaScript', () => {
-    renderAt('/v2', <WorkPage />);
+    renderAt('/', <WorkPage />);
     for (const study of caseStudies) {
       expect(screen.getByText(study.summary)).toBeTruthy();
       const link = screen.getByRole('link', {
@@ -48,11 +47,11 @@ describe('Work page', () => {
   });
 
   it('marks Work as the current page and links home to the v2 Work page', () => {
-    renderAt('/v2', <WorkPage />);
+    renderAt('/', <WorkPage />);
     const nav = screen.getByRole('navigation', { name: 'Main' });
     const work = within(nav).getByRole('link', { name: 'Work' });
     expect(work.getAttribute('aria-current')).toBe('page');
-    expect(work.getAttribute('href')).toBe(V2_HOME);
+    expect(work.getAttribute('href')).toBe('/');
   });
 });
 
@@ -63,7 +62,7 @@ describe('case study pages', () => {
     for (const section of study.sections) {
       expect(screen.getByRole('heading', { level: 2, name: section.heading })).toBeTruthy();
     }
-    expect(screen.getByRole('link', { name: '← All work' }).getAttribute('href')).toBe(V2_HOME);
+    expect(screen.getByRole('link', { name: '← All work' }).getAttribute('href')).toBe('/');
   });
 
   it('never ships placeholder copy', () => {
@@ -99,9 +98,9 @@ describe('Résumé page', () => {
   });
 });
 
-describe('v2 metadata', () => {
-  it('keeps v2 pages out of search until v2 is the default', () => {
-    expect(v2Meta('About', 'x')).toContainEqual({ name: 'robots', content: 'noindex' });
+describe('page metadata', () => {
+  it('titles pages and lets search engines index them', () => {
     expect(v2Meta('About', 'x')).toContainEqual({ title: 'About · Kevin Parine' });
+    expect(v2Meta('About', 'x')).not.toContainEqual(expect.objectContaining({ name: 'robots' }));
   });
 });

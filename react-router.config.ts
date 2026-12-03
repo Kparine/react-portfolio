@@ -7,7 +7,6 @@ export default {
   ssr: false,
   prerender: [
     '/',
-    '/v2',
     '/2022',
     '/about',
     '/resume',

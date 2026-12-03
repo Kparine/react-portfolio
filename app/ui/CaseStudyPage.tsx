@@ -2,7 +2,6 @@ import { Link } from 'react-router';
 import Art from './art';
 import Shell from './Shell';
 import { caseStudies, type CaseStudy } from './content';
-import { V2_HOME } from './paths';
 
 export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   const index = caseStudies.indexOf(study);
@@ -35,7 +34,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
           </section>
         ))}
         <nav className="v2-pager" aria-label="Case studies">
-          <Link to={V2_HOME}>← All work</Link>
+          <Link to="/">← All work</Link>
           {next && next !== study && <Link to={`/work/${next.slug}`}>Next: {next.title} →</Link>}
         </nav>
       </article>

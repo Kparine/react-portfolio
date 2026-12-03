@@ -5,22 +5,12 @@ Repo: `git@github.com:Kparine/react-portfolio.git`, default branch `main`.
 
 ## Status
 
-Two UIs ship from `main` behind a flag (`app/flags.ts`):
+The redesign (from the Portfolio Refresh Handoff) is the live site, switched on 2026-12-02:
 
-- **Legacy UI** (2022 single page) is the default at `/`, and is also kept permanently at `/2022`
-  (`app/routes/site-2022.tsx`, `noindex`) so the old site stays online after the switch.
-- **v2 UI** (the redesign from the Portfolio Refresh Handoff) lives at hidden routes: `/v2` (Work), `/about`,
-  `/resume` and `/work/<slug>`. No query param or redirect: preview at `/v2`. v2 pages carry
-  `robots: noindex` and aren't linked from the legacy UI until the switch.
-
-### v2 rollout: how to switch
-
-1. Set `V2_IS_DEFAULT = true` in `app/flags.ts`: `/` renders the v2 Work page, nav links point to `/`, and
-   `noindex` is dropped.
-2. Make `app/routes/v2.tsx` redirect to `/` (or remove the route and its prerender entry).
-3. Keep the legacy UI: it stays at `/2022`. Drop only its use on `/` (the `LegacyHome` branch and
-   `legacyLinks`/`legacyMeta` in `app/routes/home.tsx`) and move the legacy tests in
-   `app/routes/home.test.tsx` to `app/routes/site-2022.test.tsx`.
+- **Current site:** `/` (Work), `/about`, `/resume` and `/work/<slug>`, indexable.
+- **2022 site:** kept online as-is at `/2022` (`app/routes/site-2022.tsx`, `noindex`). Keep it; don't
+  delete the legacy components or their dependencies.
+- `/v2` (the old preview route) 301s to `/` via `public/_redirects`.
 
 ## Current site
 
@@ -33,19 +23,19 @@ react-router.config.ts   ssr:false, prerender list (case-study URLs come from ap
 vite.config.ts           React Router plugin
 vitest.config.ts         Tests run without the React Router plugin (jsdom)
 netlify.toml             Build command, publish dir build/client, NODE_VERSION (overrides the dashboard)
-app/flags.ts             v2 rollout flag (V2_IS_DEFAULT)
 app/root.tsx             <html> Layout, ErrorBoundary
-app/routes.ts            Route table: / (home), /v2, /2022, /about, /resume, /work/:slug
-app/routes/home.tsx      "/" — legacy UI (or v2 Work once V2_IS_DEFAULT)
+app/routes.ts            Route table: / (home), /2022, /about, /resume, /work/:slug
+app/routes/home.tsx      "/" — the Work page
 app/routes/site-2022.tsx "/2022" — the 2022 site, kept online (noindex)
-app/ui/                  v2 UI: Shell (header/nav/footer), WorkPage, CaseStudyPage, AboutPage, ResumePage
-app/ui/content.ts        All v2 copy: case studies, résumé, contact. Confirmed facts only, no placeholders
-app/ui/v2.css            v2 styles, all scoped under .v2 (coexists with legacy global CSS)
+app/ui/                  Current site: Shell (header/nav/footer), WorkPage, CaseStudyPage, AboutPage, ResumePage
+app/ui/content.ts        All site copy: case studies, résumé, contact. Confirmed facts only, no placeholders
+app/ui/v2.css            Site styles, all scoped under .v2 (coexists with the 2022 site's global CSS)
 app/ui/art/               Case-study artwork as inline SVG components + art.css (hover, motion)
 app/components/*.tsx     2022 site sections (LegacyHome, legacyHead). Footer holds "Image by Paris Gore (@parisgore)"
-app/app.scss             Legacy styles (Sass, ID selectors) + Bootstrap 5 CSS, loaded only by LegacyHome
+app/app.scss             2022 site styles (Sass, ID selectors) + Bootstrap 5 CSS, loaded only by LegacyHome
 scripts/csp-headers.ts   Post-build: hashes each page's inline scripts into a per-page CSP in _headers
 public/_headers          Base security headers; CSP rules are appended at build time
+public/_redirects        /v2 → / (301)
 ```
 
 The Work page's project selector is a CSS-only radio group, so it works without JavaScript and
@@ -54,7 +44,7 @@ hydrates without state: the checked project expands (sibling selector) to show i
 project is titled by its name (`title`) with a short `tagline` under it. The artwork is inline SVG
 (`app/ui/art/`), animated and hoverable with CSS only; `prefers-reduced-motion` stops the motion.
 
-v2 credits the portrait "Photo by Paris Gore (@parisgore)" on About;
+The About page credits the portrait "Photo by Paris Gore (@parisgore)" on About;
 keep it.
 
 TypeScript is strict (`noUncheckedIndexedAccess`, `verbatimModuleSyntax`); ESLint uses
@@ -143,4 +133,4 @@ Don't invent career facts, metrics, or outcomes. Use clearly marked placeholders
 ## Working conventions
 
 - Work on a feature branch. Don't commit directly to `main`: it auto-deploys to production.
-- Keep unreleased UI behind `app/flags.ts` so everything can merge to `main`.
+- Keep unreleased UI behind a flag or an unlinked, `noindex` route so everything can merge to `main`.

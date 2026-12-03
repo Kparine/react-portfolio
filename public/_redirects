@@ -1,0 +1,3 @@
+# The new site replaced the v2 preview route; the 2022 site lives at /2022.
+/v2   /  301!
+/v2/  /  301!

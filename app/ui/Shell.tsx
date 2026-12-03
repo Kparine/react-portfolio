@@ -2,11 +2,10 @@ import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import '@fontsource-variable/inter';
 import './v2.css';
-import { V2_HOME } from './paths';
 import { contact } from './content';
 
 const nav = [
-  { label: 'Work', to: V2_HOME, matches: (path: string) => path === '/' || path === '/v2' || path.startsWith('/work/') },
+  { label: 'Work', to: '/', matches: (path: string) => path === '/' || path.startsWith('/work/') },
   { label: 'About', to: '/about', matches: (path: string) => path === '/about' },
   { label: 'Résumé', to: '/resume', matches: (path: string) => path === '/resume' },
 ];
@@ -20,7 +19,7 @@ export default function Shell({ children, wide = false }: { children: ReactNode;
         Skip to content
       </a>
       <header className="v2-header">
-        <Link className="v2-brand" to={V2_HOME}>
+        <Link className="v2-brand" to="/">
           <span className="v2-brand-name">Kevin Parine</span>
           <span className="v2-brand-role">Senior Software Engineer · Platform</span>
         </Link>
