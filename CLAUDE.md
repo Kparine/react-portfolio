@@ -76,38 +76,52 @@ If npm fails with `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, Homebrew's OpenSSL lost i
 Netlify site `festive-hopper-1a00f9` (id `d7317c89-15ef-4c37-92fb-dc38fd0865c9`) serves www.kevinparine.com;
 the apex domain 301s to www. The site is linked to GitHub via the Netlify GitHub App.
 
-- **Production deploys from `main`.** Every push to `main` builds on Netlify and goes live.
-- Netlify builds use Node from `.nvmrc` (26); `NODE_VERSION=26` is also set as a Netlify env var. The dashboard's
-  Dependency management dropdown can't select it — ignore that. Don't set `NODE_ENV=production` (it skips
-  devDependencies, including Vite).
-- Build settings are in `netlify.toml` (publish dir `build/client`).
-- Netlify only builds `main` (branch deploys are limited to `main`). Pushing a feature branch to GitHub
-  doesn't build anything. Opening a pull request would, because Deploy Previews are on.
+- **Automatic builds are stopped** (since 2026-12-02, to save credits). Pushing to `main` or any branch
+  builds nothing; production only changes when someone runs `netlify deploy --prod` (below). Deploy
+  Previews for pull requests are off too. Both are in the Netlify dashboard under Build & deploy →
+  Continuous deployment; turn builds back on only if the user asks.
+- Builds run locally, with Node from `.nvmrc` (26). If Netlify builds are ever turned back on: they use
+  `NODE_VERSION=26` (also a Netlify env var; ignore the dashboard's Dependency management dropdown, it can't
+  select it) and the settings in `netlify.toml` (publish dir `build/client`). Don't set `NODE_ENV=production`
+  (it skips devDependencies, including Vite).
 
-**Credit budget:** the Netlify team is on a 300-credit monthly allowance (billing cycle runs from the 23rd
-to the 22nd). Usage hit 50% on 2026-12-02, after 14 production builds that cycle, mostly one per small change.
-Every Netlify build uses credits, including failed ones, so the site goes to Netlify once per finished feature:
+**Credit budget:** the Netlify team (Free plan) gets 300 credits per billing cycle, the 23rd to the 22nd
+(Pacific). **Each production deploy costs about 15 credits (5%)**, whether Netlify builds it or the CLI
+uploads it, and failed builds count too. Bandwidth for this site is negligible (50 MB in a cycle). If
+the credits run out on the Free plan, Netlify pauses the site until the next cycle, so the site goes
+offline. Usage reached 75% on 2026-12-02 after about 15 production deploys, most of them one per small
+change. **Until 2026-12-23: no more than 3 production deploys, keeping 1–2 in reserve for fixes.** After
+that, keep to a few deploys per cycle.
+
+Workflow, one production deploy per finished feature:
 
 1. **Branch:** `git switch -c <feature>` from `main`.
 2. **Build and test locally:** after each change, run `npm run typecheck && npm run lint && npm test`. Look
-   at it with `npm run dev`, or `npm run build && npm run preview` to see what Netlify will serve.
+   at it with `npm run dev`, or `npm run build && npm run preview` to see exactly what will be deployed.
    Local runs are free.
-3. **Commit to the branch** as often as needed. Pushing the branch to GitHub (`git push -u origin <feature>`)
-   backs it up without starting a build.
+3. **Commit to the branch** as often as needed, and push it (`git push -u origin <feature>`) as a backup.
+   Pushes don't deploy.
 4. **Finalize:** when the feature is done, run the full check (`npm run build && npm test && npm run lint`) and
    look at the production build with `npm run preview`.
-5. **Merge once:** `git switch main && git merge --ff-only <feature> && git push`. That's one Netlify build.
-   Then delete the branch.
+5. **Merge:** `git switch main && git merge --ff-only <feature> && git push`, then delete the branch.
+   This alone doesn't deploy.
+6. **Deploy only when the user approves it**, from a clean `main` that matches `origin/main`:
 
-- "Commit, push and deploy" means: commit to the feature branch and push the branch. Only merge to `main`
-  when the user says the feature is finished or asks to go live.
-- Don't open pull requests on GitHub for this repo: each push to a PR triggers a Deploy Preview build. Merge
-  locally instead.
-- Don't make Netlify CLI previews (`netlify deploy --alias`) unless the user asks.
-- For a commit to `main` that doesn't change the site (docs, CLAUDE.md), put `[skip netlify]` in the commit
-  message so Netlify doesn't build it.
+```bash
+npm run build && npm test
+netlify deploy --prod --dir=build/client --message "$(git log --oneline -1)"
+```
 
-Rollback: Netlify dashboard → Deploys → publish an earlier deploy. Build logs: `netlify logs -d <deploy-id> -s deploy`.
+   Then check the live site (pages load, hydrate, no CSP errors in the console). Tell the user how many
+   deploys this cycle has used.
+
+- "Commit, push and deploy" means: commit to the feature branch and push the branch. Merge and deploy only
+  when the user says the feature is finished or asks to go live, and mention that the deploy costs credits.
+- Batch small fixes into the next deploy instead of deploying them on their own.
+- Don't open pull requests or make Netlify CLI previews (`netlify deploy --alias`) unless the user asks.
+
+Rollback: Netlify dashboard → Deploys → publish an earlier deploy (that restores an existing deploy instead
+of building a new one). Build logs: `netlify logs -d <deploy-id> -s deploy`.
 
 ## Refresh plan (from the handoff)
 
@@ -151,6 +165,6 @@ Don't invent career facts, metrics, or outcomes. Use clearly marked placeholders
 
 ## Working conventions
 
-- Work on a feature branch and test locally. Merge to `main` once per finished feature: every push to `main`
-  is a Netlify build that uses credits (see Deployment).
+- Work on a feature branch and test locally. Merge to `main` once per finished feature, and deploy to
+  production only when the user approves it: every deploy uses Netlify credits (see Deployment).
 - Keep unreleased UI behind a flag or an unlinked, `noindex` route so everything can merge to `main`.
