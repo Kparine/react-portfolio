@@ -1,5 +1,4 @@
-// Legacy (2022) single-page UI. Served at "/" until the v2 switch; delete with the rest of
-// app/components and app/app.scss afterwards.
+// The 2022 single-page site. Served at "/" until the v2 switch, and at "/2022" permanently.
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../app.scss';
 import About from './About';

@@ -8,6 +8,7 @@ export default {
   prerender: [
     '/',
     '/v2',
+    '/2022',
     '/about',
     '/resume',
     ...caseStudies.map((study) => `/work/${study.slug}`),
