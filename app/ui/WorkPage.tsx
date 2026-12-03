@@ -73,9 +73,6 @@ export default function WorkPage() {
               aria-hidden="true"
             >
               <Art kind={study.art} />
-              <span className="v2-art-hint">
-                Open case study <span aria-hidden="true">→</span>
-              </span>
             </Link>
           ))}
         </div>

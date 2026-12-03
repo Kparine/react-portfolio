@@ -328,34 +328,6 @@ body:has(.v2) {
   text-decoration: none;
   cursor: pointer;
 }
-.v2-art-hint {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgb(5 9 20 / 0.8);
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 500;
-  opacity: 0;
-  transform: translateY(4px);
-  transition:
-    opacity 200ms ease,
-    transform 200ms ease;
-}
-.v2-art-item:hover .v2-art-hint {
-  opacity: 1;
-  transform: none;
-}
-@media (hover: none) {
-  /* No hover on touch screens: keep the hint visible so the art reads as tappable. */
-  .v2-art-hint {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 @media (max-width: 720px) {
   .v2-work {
