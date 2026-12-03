@@ -76,18 +76,36 @@ If npm fails with `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, Homebrew's OpenSSL lost i
 Netlify site `festive-hopper-1a00f9` (id `d7317c89-15ef-4c37-92fb-dc38fd0865c9`) serves www.kevinparine.com;
 the apex domain 301s to www. The site is linked to GitHub via the Netlify GitHub App.
 
-- **Production deploys from `main`.** Every push to `main` builds on Netlify and goes live. Work on a feature
-  branch and merge to `main` only when it's ready to ship.
+- **Production deploys from `main`.** Every push to `main` builds on Netlify and goes live.
 - Netlify builds use Node from `.nvmrc` (26); `NODE_VERSION=26` is also set as a Netlify env var. The dashboard's
   Dependency management dropdown can't select it — ignore that. Don't set `NODE_ENV=production` (it skips
   devDependencies, including Vite).
 - Build settings are in `netlify.toml` (publish dir `build/client`).
-- Preview a branch before merging with the CLI (folder is linked):
+- Netlify only builds `main` (branch deploys are limited to `main`). Pushing a feature branch to GitHub
+  doesn't build anything. Opening a pull request would, because Deploy Previews are on.
 
-```bash
-npm run build && npm test
-netlify deploy --dir=build/client --alias=<branch-name>   # → https://<branch-name>--festive-hopper-1a00f9.netlify.app
-```
+**Credit budget:** the Netlify team is on a 300-credit monthly allowance (billing cycle runs from the 23rd
+to the 22nd). Usage hit 50% on 2026-12-02, after 14 production builds that cycle, mostly one per small change.
+Every Netlify build uses credits, including failed ones, so the site goes to Netlify once per finished feature:
+
+1. **Branch:** `git switch -c <feature>` from `main`.
+2. **Build and test locally:** after each change, run `npm run typecheck && npm run lint && npm test`. Look
+   at it with `npm run dev`, or `npm run build && npm run preview` to see what Netlify will serve.
+   Local runs are free.
+3. **Commit to the branch** as often as needed. Pushing the branch to GitHub (`git push -u origin <feature>`)
+   backs it up without starting a build.
+4. **Finalize:** when the feature is done, run the full check (`npm run build && npm test && npm run lint`) and
+   look at the production build with `npm run preview`.
+5. **Merge once:** `git switch main && git merge --ff-only <feature> && git push`. That's one Netlify build.
+   Then delete the branch.
+
+- "Commit, push and deploy" means: commit to the feature branch and push the branch. Only merge to `main`
+  when the user says the feature is finished or asks to go live.
+- Don't open pull requests on GitHub for this repo: each push to a PR triggers a Deploy Preview build. Merge
+  locally instead.
+- Don't make Netlify CLI previews (`netlify deploy --alias`) unless the user asks.
+- For a commit to `main` that doesn't change the site (docs, CLAUDE.md), put `[skip netlify]` in the commit
+  message so Netlify doesn't build it.
 
 Rollback: Netlify dashboard → Deploys → publish an earlier deploy. Build logs: `netlify logs -d <deploy-id> -s deploy`.
 
@@ -133,5 +151,6 @@ Don't invent career facts, metrics, or outcomes. Use clearly marked placeholders
 
 ## Working conventions
 
-- Work on a feature branch. Don't commit directly to `main`: it auto-deploys to production.
+- Work on a feature branch and test locally. Merge to `main` once per finished feature: every push to `main`
+  is a Netlify build that uses credits (see Deployment).
 - Keep unreleased UI behind a flag or an unlinked, `noindex` route so everything can merge to `main`.
