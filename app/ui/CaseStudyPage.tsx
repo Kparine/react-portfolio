@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import Art from './art';
 import Shell from './Shell';
 import { caseStudies, type CaseStudy } from './content';
 import { V2_HOME } from './paths';
@@ -8,10 +9,13 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   const next = caseStudies[(index + 1) % caseStudies.length];
   return (
     <Shell>
-      <img className="v2-case-art" src={study.art} alt="" width={900} height={700} />
+      <div className="v2-case-art">
+        <Art kind={study.art} />
+      </div>
       <article className="v2-page">
         <p className="v2-eyebrow">{study.context}</p>
         <h1 className="v2-page-title">{study.title}</h1>
+        <p className="v2-tagline">{study.tagline}</p>
         <p className="v2-lede">{study.summary}</p>
         <p className="v2-byline">{study.role}</p>
         {study.sections.map((section) => (

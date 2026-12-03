@@ -241,10 +241,10 @@ body:has(.v2) {
   color: var(--body);
   transition: color 200ms ease;
 }
-.v2-option-kicker {
-  font-size: 13px;
-  letter-spacing: 0.02em;
+.v2-option-tagline {
+  font-size: 14px;
   color: var(--faint);
+  transition: color 200ms ease;
 }
 
 .v2-option label:hover .v2-option-title {
@@ -257,27 +257,28 @@ body:has(.v2) {
   color: #fff;
   font-weight: 500;
 }
+.v2-radio:checked + label .v2-option-tagline {
+  color: var(--body);
+}
 .v2-radio:focus-visible + label {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 2px;
 }
 
-.v2-summaries {
-  min-height: 150px;
-}
-
-/* Without :has() support, the first project stays shown. */
-.v2-summary {
+/* The selected project expands to show its summary and case-study link. */
+.v2-option-detail {
   display: none;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 0 24px 19px;
   animation: v2-fade-up 420ms ease-out both;
 }
-.v2-summary:first-child {
+.v2-radio:checked ~ .v2-option-detail {
   display: flex;
 }
-.v2-summary p {
+.v2-option-detail p {
   max-width: 42ch;
   color: var(--body);
 }
@@ -285,13 +286,26 @@ body:has(.v2) {
 .v2 .v2-cta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
   font-weight: 500;
   text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 .v2 .v2-cta:hover {
-  text-decoration: underline;
+  background: var(--accent);
+  color: var(--bg);
+}
+.v2-cta-arrow {
+  transition: transform 200ms ease;
+}
+.v2 .v2-cta:hover .v2-cta-arrow {
+  transform: translateX(3px);
 }
 
 .v2-art {
@@ -300,18 +314,47 @@ body:has(.v2) {
   min-width: 0;
   min-height: 460px;
 }
-.v2-art img {
+.v2-art-item {
   display: none;
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 30% 50%;
   animation: v2-fade 600ms ease-out both;
 }
-.v2-art img:first-child {
+.v2-art-item:first-child {
   display: block;
+}
+.v2 .v2-art-item {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.v2-art-hint {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(5 9 20 / 0.8);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+.v2-art-item:hover .v2-art-hint {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  /* No hover on touch screens: keep the hint visible so the art reads as tappable. */
+  .v2-art-hint {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 720px) {
@@ -327,9 +370,6 @@ body:has(.v2) {
     flex-basis: 100%;
     min-height: 0;
     aspect-ratio: 9 / 7;
-  }
-  .v2-art img {
-    object-fit: contain;
   }
   .v2 .v2-nav {
     gap: 24px;
@@ -355,6 +395,12 @@ body:has(.v2) {
   font-size: clamp(36px, 5vw, 52px);
 }
 
+.v2-tagline {
+  margin-top: 8px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  color: var(--accent);
+}
+
 .v2-lede {
   margin-top: 20px;
   font-size: 20px;
@@ -372,8 +418,6 @@ body:has(.v2) {
   display: block;
   width: 100%;
   height: clamp(220px, 30vw, 400px);
-  object-fit: cover;
-  object-position: 35% 50%;
   border-bottom: 1px solid var(--line);
 }
 

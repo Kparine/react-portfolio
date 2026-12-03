@@ -93,8 +93,8 @@ describe('Résumé page', () => {
 
   it('links roles to their case studies', () => {
     renderAt('/resume', <ResumePage />);
-    expect(screen.getByRole('link', { name: /Case study: Build once/ }).getAttribute('href')).toBe(
-      '/work/build-once-promote-everywhere',
+    expect(screen.getByRole('link', { name: /Case study: Artifact promotion/ }).getAttribute('href')).toBe(
+      '/work/artifact-promotion',
     );
   });
 });

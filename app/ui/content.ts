@@ -1,3 +1,4 @@
+import type { ArtKind } from './art';
 /**
  * Site copy for the v2 UI. Only facts Kevin has confirmed belong here: no invented metrics or
  * outcomes. Unconfirmed sections are left out rather than shown as placeholders.
@@ -16,29 +17,30 @@ export interface Section {
 
 export interface CaseStudy {
   slug: string;
+  /** The project's name: the Work selector entry and the case study's heading. */
   title: string;
-  /** Short label under the title in the Work selector. */
-  kicker: string;
+  /** Short description under the name, on Work and the case study page. */
+  tagline: string;
   /** One or two sentences shown on Work and as the page description. */
   summary: string;
   /** Subtitle line on the case study page. */
   context: string;
   role: string;
-  /** Artwork served from public/. */
-  art: string;
+  /** Inline artwork (app/ui/art). */
+  art: ArtKind;
   sections: Section[];
 }
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'build-once-promote-everywhere',
-    title: 'Build once, promote everywhere',
-    kicker: 'Platform · artifact promotion',
+    slug: 'artifact-promotion',
+    title: 'Artifact promotion',
+    tagline: 'Build once, promote everywhere',
     summary:
       'One tested build, promoted to every environment, with URLs resolved at runtime instead of baked in at build time.',
-    context: 'Frontend artifact promotion at FloQast',
+    context: 'Frontend platform at FloQast',
     role: 'Senior Software Engineer · Lead, frontend implementation',
-    art: '/art/promote.svg',
+    art: 'promote',
     sections: [
       {
         heading: 'The problem',
@@ -96,14 +98,14 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: 'only-download-what-changed',
-    title: 'Only download what changed',
-    kicker: 'Platform · micro-frontend delivery',
+    slug: 'resource-map-updater',
+    title: 'Resource map updater',
+    tagline: 'Only download what changed',
     summary:
       'Each release gets its own URL, and one small import map lists the current release of every app, so users download only the apps that changed.',
     context: 'Micro-frontend delivery at FloQast',
     role: 'Senior Software Engineer · Project lead',
-    art: '/art/cache.svg',
+    art: 'cache',
     sections: [
       {
         heading: 'The problem',
@@ -193,7 +195,7 @@ export const experience: Role[] = [
     bullets: [
       {
         text: 'Led frontend implementation for artifact promotion across the whole organization and all frontend clients, replacing environment-specific builds with immutable artifacts and runtime configuration.',
-        caseStudy: 'build-once-promote-everywhere',
+        caseStudy: 'artifact-promotion',
       },
       {
         text: 'Conceived, architected, and published a shared runtime URL resolution library used across frontend clients and libraries to generate URLs for hosted environments, supporting multi-region and ephemeral deployments with feature flags for rollback and automated release checks.',

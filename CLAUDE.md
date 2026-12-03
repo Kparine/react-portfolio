@@ -38,15 +38,20 @@ app/routes/home.tsx      "/" — legacy UI (or v2 Work once V2_IS_DEFAULT)
 app/ui/                  v2 UI: Shell (header/nav/footer), WorkPage, CaseStudyPage, AboutPage, ResumePage
 app/ui/content.ts        All v2 copy: case studies, résumé, contact. Confirmed facts only, no placeholders
 app/ui/v2.css            v2 styles, all scoped under .v2 (coexists with legacy global CSS)
-public/art/*.svg         Case-study artwork (generated; one per case study)
+app/ui/art/               Case-study artwork as inline SVG components + art.css (hover, motion)
 app/components/*.tsx     Legacy sections (LegacyHome). Footer holds "Image by Paris Gore (@parisgore)"
 app/app.scss             Legacy styles (Sass, ID selectors) + Bootstrap 5 CSS, loaded only by LegacyHome
 scripts/csp-headers.ts   Post-build: hashes each page's inline scripts into a per-page CSP in _headers
 public/_headers          Base security headers; CSP rules are appended at build time
 ```
 
-The Work page's project selector is a CSS-only radio group (`:has(:checked)`), so it works without
-JavaScript and hydrates without state. v2 credits the portrait "Photo by Paris Gore (@parisgore)" on About;
+The Work page's project selector is a CSS-only radio group, so it works without JavaScript and
+hydrates without state: the checked project expands (sibling selector) to show its summary and a
+"Read the case study" button, and its artwork (`:has(:checked)`) links to the case study too. Each
+project is titled by its name (`title`) with a short `tagline` under it. The artwork is inline SVG
+(`app/ui/art/`), animated and hoverable with CSS only; `prefers-reduced-motion` stops the motion.
+
+v2 credits the portrait "Photo by Paris Gore (@parisgore)" on About;
 keep it.
 
 TypeScript is strict (`noUncheckedIndexedAccess`, `verbatimModuleSyntax`); ESLint uses
