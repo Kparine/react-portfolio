@@ -38,14 +38,14 @@ export const caseStudies: CaseStudy[] = [
     tagline: 'Build once, promote everywhere',
     summary:
       'One tested build, promoted to every environment, with URLs resolved at runtime instead of baked in at build time.',
-    context: 'Frontend platform at FloQast',
+    context: 'Frontend platform',
     role: 'Senior Software Engineer · Lead, frontend implementation',
     art: 'promote',
     sections: [
       {
         heading: 'The problem',
         paragraphs: [
-          "FloQast is a SaaS platform for accounting teams' month-end close. Every one of its frontends was built separately for each environment, with URLs and configuration fixed at build time. Promoting a release meant rebuilding it, so the code running in production was never exactly the artifact QA had tested in staging.",
+          "Every frontend on the platform was built separately for each environment, with URLs and configuration fixed at build time. Promoting a release meant rebuilding it, so the code running in production was never exactly the artifact QA had tested in staging.",
         ],
       },
       {
@@ -103,14 +103,14 @@ export const caseStudies: CaseStudy[] = [
     tagline: 'Only download what changed',
     summary:
       'Each release gets its own URL, and one small import map lists the current release of every app, so users download only the apps that changed.',
-    context: 'Micro-frontend delivery at FloQast',
+    context: 'Micro-frontend delivery',
     role: 'Senior Software Engineer · Project lead',
     art: 'cache',
     sections: [
       {
         heading: 'The problem',
         paragraphs: [
-          "FloQast is a SaaS platform for accounting teams' month-end close. Its frontend is made of many single-spa micro-frontends, each released on its own schedule. When the app starts, it requests an import map: one file that tells SystemJS where to find each micro-frontend’s bundle.",
+          "The platform's frontend is made of many single-spa micro-frontends, each released on its own schedule. When the app starts, it requests an import map: one file that tells SystemJS where to find each micro-frontend’s bundle.",
           'Many of those apps release infrequently, so most of what a returning user needs hasn’t changed since their last visit. The goal was for users to download only what had.',
         ],
       },

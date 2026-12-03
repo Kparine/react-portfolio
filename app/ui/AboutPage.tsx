@@ -17,7 +17,7 @@ export default function AboutPage() {
             My science career took me from Bermuda to the Arctic.
           </p>
           <p>
-            Today I work on frontend platforms at FloQast: micro-frontend architecture, shared
+            Today I work on frontend platforms: micro-frontend architecture, shared
             application templates, and the tooling and delivery systems product teams build on. I bring
             the same curiosity to how I build software and work with teams.
           </p>
