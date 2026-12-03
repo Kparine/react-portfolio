@@ -1,4 +1,4 @@
-// The 2022 single-page site, kept online at "/2022".
+// The 2022 single-page site, kept online at "/legacy".
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../app.scss';
 import About from './About';

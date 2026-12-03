@@ -1,4 +1,4 @@
-// "/": the Work page. The 2022 site lives at "/2022".
+// "/": the Work page. The 2022 site lives at "/legacy".
 import type { Route } from './+types/home';
 import WorkPage from '../ui/WorkPage';
 import { v2Meta } from '../ui/meta';

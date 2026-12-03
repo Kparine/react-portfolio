@@ -8,9 +8,10 @@ Repo: `git@github.com:Kparine/react-portfolio.git`, default branch `main`.
 The redesign (from the Portfolio Refresh Handoff) is the live site, switched on 2026-12-02:
 
 - **Current site:** `/` (Work), `/about`, `/resume` and `/work/<slug>`, indexable.
-- **2022 site:** kept online as-is at `/2022` (`app/routes/site-2022.tsx`, `noindex`). Keep it; don't
+- **2022 site:** kept online as-is at `/legacy` (`app/routes/legacy.tsx`, `noindex`). Keep it; don't
   delete the legacy components or their dependencies.
-- `/v2` (the old preview route) 301s to `/` via `public/_redirects`.
+- `/v2` (the old preview route) 301s to `/`, and `/2022` (its first URL) 301s to `/legacy`, via
+  `public/_redirects`.
 
 ## Current site
 
@@ -24,9 +25,9 @@ vite.config.ts           React Router plugin
 vitest.config.ts         Tests run without the React Router plugin (jsdom)
 netlify.toml             Build command, publish dir build/client, NODE_VERSION (overrides the dashboard)
 app/root.tsx             <html> Layout, ErrorBoundary
-app/routes.ts            Route table: / (home), /2022, /about, /resume, /work/:slug
+app/routes.ts            Route table: / (home), /legacy, /about, /resume, /work/:slug
 app/routes/home.tsx      "/" — the Work page
-app/routes/site-2022.tsx "/2022" — the 2022 site, kept online (noindex)
+app/routes/legacy.tsx    "/legacy" — the 2022 site, kept online (noindex)
 app/ui/                  Current site: Shell (header/nav/footer), WorkPage, CaseStudyPage, AboutPage, ResumePage
 app/ui/content.ts        All site copy: case studies, résumé, contact. Confirmed facts only, no placeholders
 app/ui/v2.css            Site styles, all scoped under .v2 (coexists with the 2022 site's global CSS)
@@ -35,7 +36,7 @@ app/components/*.tsx     2022 site sections (LegacyHome, legacyHead). Footer hol
 app/app.scss             2022 site styles (Sass, ID selectors) + Bootstrap 5 CSS, loaded only by LegacyHome
 scripts/csp-headers.ts   Post-build: hashes each page's inline scripts into a per-page CSP in _headers
 public/_headers          Base security headers; CSP rules are appended at build time
-public/_redirects        /v2 → / (301)
+public/_redirects        /v2 → / and /2022 → /legacy (301)
 ```
 
 The Work page's project selector is a CSS-only radio group, so it works without JavaScript and

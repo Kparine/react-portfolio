@@ -1,21 +1,21 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
-import Site2022, { meta } from './site-2022';
+import Legacy, { meta } from './legacy';
 
 afterEach(cleanup);
 
-function render2022() {
+function renderLegacy() {
   return render(
-    <MemoryRouter initialEntries={['/2022']}>
-      <Site2022 />
+    <MemoryRouter initialEntries={['/legacy']}>
+      <Legacy />
     </MemoryRouter>,
   );
 }
 
-describe('/2022 route (the 2022 site)', () => {
+describe('/legacy route (the 2022 site)', () => {
   it('renders every section in order', () => {
-    const { container } = render2022();
+    const { container } = renderLegacy();
     const headings = Array.from(container.querySelectorAll('h1')).map((h) =>
       h.textContent.replace(/\s+/g, '').toLowerCase(),
     );
@@ -24,12 +24,12 @@ describe('/2022 route (the 2022 site)', () => {
   });
 
   it('keeps the Paris Gore photo credit', () => {
-    render2022();
+    renderLegacy();
     expect(screen.getByText('Image by Paris Gore (@parisgore)')).toBeTruthy();
   });
 
   it('opens the résumé in a new tab without leaking the opener', () => {
-    render2022();
+    renderLegacy();
     const resume = screen.getByRole('link', { name: 'View Resume' });
     expect(resume.getAttribute('target')).toBe('_blank');
     expect(resume.getAttribute('rel')).toBe('noopener noreferrer');
@@ -37,7 +37,7 @@ describe('/2022 route (the 2022 site)', () => {
   });
 
   it('describes every image', () => {
-    const { container } = render2022();
+    const { container } = renderLegacy();
     for (const img of Array.from(container.querySelectorAll('img'))) {
       const alt = img.getAttribute('alt') ?? '';
       expect(alt.trim()).not.toBe('');
@@ -46,7 +46,7 @@ describe('/2022 route (the 2022 site)', () => {
   });
 
   it('links contact profiles by name', () => {
-    render2022();
+    renderLegacy();
     const contact = screen.getByText('Seattle, WA').parentElement;
     expect(contact).not.toBeNull();
     if (!contact) return;

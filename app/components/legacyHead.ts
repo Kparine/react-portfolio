@@ -1,4 +1,4 @@
-/** <head> tags for the 2022 site at "/2022". */
+/** <head> tags for the 2022 site at "/legacy". */
 
 export const legacyLinks = [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
