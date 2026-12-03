@@ -21,7 +21,7 @@ export default function Shell({ children, wide = false }: { children: ReactNode;
       <header className="v2-header">
         <Link className="v2-brand" to="/">
           <span className="v2-brand-name">Kevin Parine</span>
-          <span className="v2-brand-role">Senior Software Engineer · Platform</span>
+          <span className="v2-brand-role">Senior Software Engineer</span>
         </Link>
         <nav aria-label="Main">
           <ul className="v2-nav">

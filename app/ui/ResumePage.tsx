@@ -13,8 +13,8 @@ export default function ResumePage() {
           </a>
         </div>
         <p className="v2-resume-summary">
-          Senior software engineer focused on frontend platforms, micro-frontend architecture, and developer
-          tooling.
+          Senior software engineer leading AI chat, with a background in frontend platforms, micro-frontend
+          architecture, and developer tooling.
         </p>
 
         <section className="v2-section v2-resume-section" aria-labelledby="experience">
