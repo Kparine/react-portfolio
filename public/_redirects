@@ -4,3 +4,6 @@
 /v2/  /  301!
 /2022   /legacy/  301!
 /2022/  /legacy/  301!
+# The import map case study was renamed on 2026-12-10.
+/work/resource-map-updater   /work/hosted-import-maps/  301!
+/work/resource-map-updater/  /work/hosted-import-maps/  301!

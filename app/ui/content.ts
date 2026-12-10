@@ -51,14 +51,15 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'My role',
         paragraphs: [
-          'I worked with one partner and took full ownership of the frontend side: moving every frontend client to promotable artifacts, and designing and publishing the shared URL resolution library they all depend on.',
+          'I worked with one partner and took full ownership of the frontend side: moving nearly 100 frontend clients across multiple business units to promotable artifacts, building the CI pipeline template that builds and distributes those artifacts, and designing and publishing the shared URL resolution library they all depend on.',
         ],
       },
       {
         heading: 'The decision',
         paragraphs: [
           'Move configuration from build time to runtime. Each app now asks a config service for its settings when it starts, and the service fills in the right URLs based on the domain the browser is on. Any environment can serve the same artifact.',
-          'I designed a shared library that every frontend client and shared package uses to build URLs. On startup, the app sets it up with the environment it received from the config service. If no environment is provided, the library works it out from the domain itself, so it stays correct even where the app hasn’t set it up.',
+          'I designed a shared library that every frontend client and shared package uses to build URLs, replacing the request-URL functions each micro-frontend and library had written for itself. On startup, the app sets it up with the environment it received from the config service. If no environment is provided, the library falls back to working it out from the domain itself, so it stays correct even where the app hasn’t set it up.',
+          'The library covers every hosted environment the platform runs in, including multiple regions and short-lived ephemeral environments, so adding one doesn’t mean another round of URL changes across the codebase.',
         ],
       },
       {
@@ -75,8 +76,8 @@ export const caseStudies: CaseStudy[] = [
             text: 'A feature flag let each client switch between fetching configuration at runtime and its previous build-time values.',
           },
           {
-            lead: 'Release checks.',
-            text: 'Automated checks verified that no hardcoded URLs remained: the kind of bug that makes one artifact behave differently from one environment to the next.',
+            lead: 'End-to-end tests.',
+            text: 'Artifacts are built once in the automation environment and promoted to production. When a build carried automation URLs into production, requests failed or were blocked by the Content Security Policy. I added end-to-end tests that check the URLs an artifact generates and catch a wrong-environment URL before the artifact is promoted.',
           },
           {
             lead: 'Migration.',
@@ -88,18 +89,18 @@ export const caseStudies: CaseStudy[] = [
         heading: 'What changed',
         bullets: [
           {
-            text: 'Every frontend client across the organization ships as one immutable artifact, and promotion reuses the exact build that was tested.',
+            text: 'Nearly 100 frontend clients across multiple business units ship as one immutable artifact each, and promotion reuses the exact build that was tested.',
           },
           {
-            text: 'The shared URL library supports multi-region and ephemeral deployments without a rebuild.',
+            text: 'One shared URL library replaced duplicated URL logic across micro-frontends and libraries, and supports multi-region and ephemeral deployments without a rebuild.',
           },
         ],
       },
     ],
   },
   {
-    slug: 'resource-map-updater',
-    title: 'Resource map updater',
+    slug: 'hosted-import-maps',
+    title: 'Hosted import maps',
     tagline: 'Only download what changed',
     summary:
       'Each release gets its own URL, and one small import map lists the current release of every app, so users download only the apps that changed.',
@@ -117,7 +118,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'My role',
         paragraphs: [
-          'I led and owned the project, building the resource map updater from a design by my engineering manager, with guidance from a senior engineer.',
+          'I led and owned the project, building the import map updater from a design by my engineering manager, with guidance from a senior engineer.',
         ],
       },
       {
@@ -129,7 +130,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             lead: 'Only the import map changes.',
-            text: 'After a build, a shared GitHub Actions workflow calls the resource map updater, a Lambda function. It reads the current map from S3, replaces that one app’s entry, and writes the merged map back.',
+            text: 'After a build, a shared CI step updates that one app’s entry in the hosted import map and publishes the merged map.',
           },
           {
             lead: 'The app reads the map when it starts.',
@@ -137,7 +138,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             lead: 'Same stack as the app.',
-            text: 'The bundles were already served from CloudFront, so the updater was built on S3, Lambda and GitHub Actions rather than a separate deployment service.',
+            text: 'The bundles were already served from CloudFront, so the import map is hosted and updated on the same cloud stack rather than through a separate deployment service.',
           },
         ],
       },
@@ -152,7 +153,7 @@ export const caseStudies: CaseStudy[] = [
         bullets: [
           {
             lead: 'Registration check.',
-            text: 'The workflow blocks the release of any app that isn’t registered with the updater, so a typo or an unregistered app can’t add an entry to production’s map.',
+            text: 'The release pipeline blocks the release of any app that isn’t registered with the updater, so a typo or an unregistered app can’t add an entry to production’s map.',
           },
           {
             lead: 'Rollback without a rebuild.',
@@ -193,25 +194,31 @@ export const experience: Role[] = [
     where: 'Remote',
     dates: 'Jun 2022 – Present',
     bullets: [
+      { text: 'Lead engineer for the AI Assistant, guiding product architecture, feature delivery, and operational support.' },
+      { text: "Own the AI UI component layer for the AI Assistant as the team's subject-matter expert." },
+      { text: 'Built Claude SDK, tool-calling, and MCP connector integrations for the AI Assistant.' },
+      { text: 'Cut CI unit-test time ~50%.' },
+      { text: 'Built AI agent skills that validate URL generation across environments.' },
+      { text: "Restructured the team's documentation, indexed for AI-assisted reference." },
+      { text: 'Automated the daily release sign-off, removing a manual step from the release process.' },
+      { text: 'Introduced a hosted AI code-review tool, now adopted for cross-BU code reviews.' },
       {
-        text: 'Led frontend implementation for artifact promotion across the whole organization and all frontend clients, replacing environment-specific builds with immutable artifacts and runtime configuration.',
+        text: 'Led org-wide artifact promotion for nearly 100 frontend clients across multiple BUs, refactoring baked-in env vars to runtime config and building the CI pipeline template that builds and distributes immutable artifacts.',
         caseStudy: 'artifact-promotion',
       },
       {
-        text: 'Conceived, architected, and published a shared runtime URL resolution library used across frontend clients and libraries to generate URLs for hosted environments, supporting multi-region and ephemeral deployments with feature flags for rollback and automated release checks.',
+        text: 'Designed a runtime configuration fallback and added end-to-end tests that caught wrong-environment URLs before promotion, preventing failed requests and CSP errors in production.',
+      },
+      { text: 'Built tooling to consolidate nearly 100 client repos into a single monorepo with full git history preserved.' },
+      {
+        text: 'Published a shared URL-generation library replacing duplicated request-URL logic across micro-frontends and libraries, with multi-region, ephemeral-env, and feature-flagged rollback support.',
       },
       {
-        text: 'Built hosted import maps on AWS CloudFront, centralizing micro-frontend module resolution and caching import maps at the edge.',
+        text: 'Built CloudFront-hosted import maps centralizing micro-frontend module resolution, plus the promotion step that publishes new builds to the edge.',
+        caseStudy: 'hosted-import-maps',
       },
       {
-        text: 'Owned and modernized shared React application templates, migrating builds from webpack 4 to Rsbuild and adopting Vitest for testing.',
-      },
-      { text: 'Built tooling to preserve repository history during monorepo migrations.' },
-      {
-        text: 'Lead engineering for Chat and Artifacts on the Core AI team, guiding product architecture, feature delivery, and operational support.',
-      },
-      {
-        text: 'Built Model Context Protocol (MCP) connector interfaces for granular tool permissions, authentication configuration, and integration with AI Chat.',
+        text: 'Owned and modernized shared React app templates, migrating builds from webpack 4 to Rsbuild and testing to Vitest.',
       },
     ],
   },
@@ -221,20 +228,21 @@ export const experience: Role[] = [
     where: 'Redmond, WA',
     dates: 'Nov 2020 – Jun 2022',
     bullets: [
-      { text: 'Served as primary engineer for the Azure Virtual Machine Selection Tool pricing application.' },
       {
-        text: 'Supported the Azure Pricing Calculator, resolving issues in legacy code and refactoring TypeScript and React components.',
+        text: 'Served as primary engineer for the Azure VM Selection Tool. Refactored TypeScript/React components and resolved legacy issues in the Azure Pricing Calculator.',
       },
     ],
   },
   {
-    title: 'Software Developer',
+    title: 'Software Developer (Full-Stack)',
     org: 'Atomic Infotech',
     where: 'Seattle, WA',
     dates: 'May 2019 – Oct 2020',
     bullets: [
-      { text: 'Built reusable React tools for a retail intranet and worked with clients and designers to define features.' },
-      { text: 'Refactored Node.js and SQL components and troubleshot issues across the application.' },
+      { text: 'Built reusable React tools for a retail intranet, working directly with clients and designers to define features.' },
+      {
+        text: 'Developed and refactored Node.js and SQL services, and troubleshot deployment issues on colocated Apache/PHP servers.',
+      },
     ],
   },
 ];
@@ -254,4 +262,4 @@ export const education = [
 ];
 
 export const skills =
-  'TypeScript, JavaScript, React, Redux, single-spa, Node.js, Nx, Rsbuild, AWS (ECS, Lambda, S3, CloudFront, CloudWatch, Route 53), Git, GitHub, PostgreSQL';
+  'TypeScript, JavaScript, React, Redux, single-spa, micro-frontend architecture, Nx, Vite, webpack, Rsbuild, Vitest, Node.js, PostgreSQL, AWS (ECS, Lambda, S3, CloudFront, CloudWatch, Route 53), CI/CD, Git, GitHub, Anthropic Claude SDK, Model Context Protocol (MCP), tool calling, function calling, LLM evaluation, AI UI components';

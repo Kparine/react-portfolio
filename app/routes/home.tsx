@@ -6,7 +6,7 @@ import { v2Meta } from '../ui/meta';
 export const meta: Route.MetaFunction = () =>
   v2Meta(
     undefined,
-    'Kevin Parine, senior software engineer leading AI chat, with a background in frontend platforms, micro-frontend architecture, and developer tooling.',
+    'Kevin Parine, senior software engineer leading engineering for an AI assistant, with a background in frontend platforms, micro-frontend architecture, and developer tooling.',
   );
 
 export default WorkPage;
