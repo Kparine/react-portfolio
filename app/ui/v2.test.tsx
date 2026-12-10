@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
@@ -95,6 +96,31 @@ describe('Résumé page', () => {
     expect(screen.getByRole('link', { name: /Case study: Artifact promotion/ }).getAttribute('href')).toBe(
       '/work/artifact-promotion',
     );
+    expect(screen.getByRole('link', { name: /Case study: Hosted import maps/ }).getAttribute('href')).toBe(
+      '/work/hosted-import-maps',
+    );
+  });
+
+  it('groups the current role under Core AI, then Frontend Platform', () => {
+    renderAt('/resume', <ResumePage />);
+    const groups = screen.getAllByRole('heading', { level: 4 }).map((h) => h.textContent);
+    expect(groups).toEqual(['Core AI', 'Frontend Platform']);
+  });
+
+  it('lists skills by group', () => {
+    renderAt('/resume', <ResumePage />);
+    const skills = within(screen.getByRole('region', { name: 'Skills' }));
+    for (const label of ['Frontend:', 'Backend & DevOps:', 'AI:']) {
+      expect(skills.getByText(label)).toBeTruthy();
+    }
+  });
+});
+
+describe('redirects', () => {
+  it('sends the old import map case-study URL to its new slug', () => {
+    const rules = readFileSync('public/_redirects', 'utf8');
+    expect(rules).toMatch(/^\/work\/resource-map-updater\s+\/work\/hosted-import-maps\/\s+301!$/m);
+    expect(caseStudies.map((study) => study.slug)).toContain('hosted-import-maps');
   });
 });
 

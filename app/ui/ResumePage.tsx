@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import Shell from './Shell';
 import { earlierExperience, education, experience, findCaseStudy, resumePdf, skills } from './content';
@@ -27,24 +28,29 @@ export default function ResumePage() {
               <p className="v2-role-meta">
                 {role.where} · {role.dates}
               </p>
-              <ul>
-                {role.bullets.map((bullet) => {
-                  const study = findCaseStudy(bullet.caseStudy);
-                  return (
-                    <li key={bullet.text}>
-                      {bullet.text}
-                      {study && (
-                        <>
-                          {' '}
-                          <Link className="v2-role-link" to={`/work/${study.slug}`}>
-                            Case study<span className="v2-visually-hidden">: {study.title}</span> →
-                          </Link>
-                        </>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+              {role.groups.map((group) => (
+                <Fragment key={group.heading ?? 'bullets'}>
+                  {group.heading && <h4 className="v2-role-group">{group.heading}</h4>}
+                  <ul>
+                    {group.bullets.map((bullet) => {
+                      const study = findCaseStudy(bullet.caseStudy);
+                      return (
+                        <li key={bullet.text}>
+                          {bullet.text}
+                          {study && (
+                            <>
+                              {' '}
+                              <Link className="v2-role-link" to={`/work/${study.slug}`}>
+                                Case study<span className="v2-visually-hidden">: {study.title}</span> →
+                              </Link>
+                            </>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Fragment>
+              ))}
             </div>
           ))}
           {earlierExperience.map((role) => (
@@ -71,7 +77,11 @@ export default function ResumePage() {
 
         <section className="v2-section v2-resume-section" aria-labelledby="skills">
           <h2 id="skills">Skills</h2>
-          <p>{skills}</p>
+          {skills.map((group) => (
+            <p className="v2-skill-group" key={group.label}>
+              <strong>{group.label}:</strong> {group.items}
+            </p>
+          ))}
         </section>
       </div>
     </Shell>

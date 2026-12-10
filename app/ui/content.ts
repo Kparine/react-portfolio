@@ -71,29 +71,29 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'Shipping it safely',
         bullets: [
-          {
-            lead: 'Rollback.',
-            text: 'A feature flag let each client switch between fetching configuration at runtime and its previous build-time values.',
-          },
-          {
-            lead: 'End-to-end tests.',
-            text: 'Artifacts are built once in the automation environment and promoted to production. When a build carried automation URLs into production, requests failed or were blocked by the Content Security Policy. I added end-to-end tests that check the URLs an artifact generates and catch a wrong-environment URL before the artifact is promoted.',
-          },
-          {
-            lead: 'Migration.',
-            text: 'With a flag per client and a library that worked with or without the config service, clients moved over one at a time. No coordinated cutover was needed.',
-          },
+              {
+                lead: 'Rollback.',
+                text: 'A feature flag let each client switch between fetching configuration at runtime and its previous build-time values.',
+              },
+              {
+                lead: 'End-to-end tests.',
+                text: 'Artifacts are built once in the automation environment and promoted to production. When a build carried automation URLs into production, requests failed or were blocked by the Content Security Policy. I added end-to-end tests that check the URLs an artifact generates and catch a wrong-environment URL before the artifact is promoted.',
+              },
+              {
+                lead: 'Migration.',
+                text: 'With a flag per client and a library that worked with or without the config service, clients moved over one at a time. No coordinated cutover was needed.',
+              },
         ],
       },
       {
         heading: 'What changed',
         bullets: [
-          {
-            text: 'Nearly 100 frontend clients across multiple business units ship as one immutable artifact each, and promotion reuses the exact build that was tested.',
-          },
-          {
-            text: 'One shared URL library replaced duplicated URL logic across micro-frontends and libraries, and supports multi-region and ephemeral deployments without a rebuild.',
-          },
+              {
+                text: 'Nearly 100 frontend clients across multiple business units ship as one immutable artifact each, and promotion reuses the exact build that was tested.',
+              },
+              {
+                text: 'One shared URL library replaced duplicated URL logic across micro-frontends and libraries, and supports multi-region and ephemeral deployments without a rebuild.',
+              },
         ],
       },
     ],
@@ -124,22 +124,22 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'How it works',
         bullets: [
-          {
-            lead: 'Every release gets its own URL.',
-            text: 'Each build is published to a new versioned path, and a published bundle never changes, so it can be cached safely.',
-          },
-          {
-            lead: 'Only the import map changes.',
-            text: 'After a build, a shared CI step updates that one app’s entry in the hosted import map and publishes the merged map.',
-          },
-          {
-            lead: 'The app reads the map when it starts.',
-            text: 'Entries for apps that didn’t change still point to bundles the browser already has. Only an updated app has a new URL to fetch.',
-          },
-          {
-            lead: 'Same stack as the app.',
-            text: 'The bundles were already served from CloudFront, so the import map is hosted and updated on the same cloud stack rather than through a separate deployment service.',
-          },
+              {
+                lead: 'Every release gets its own URL.',
+                text: 'Each build is published to a new versioned path, and a published bundle never changes, so it can be cached safely.',
+              },
+              {
+                lead: 'Only the import map changes.',
+                text: 'After a build, a shared CI step updates that one app’s entry in the hosted import map and publishes the merged map.',
+              },
+              {
+                lead: 'The app reads the map when it starts.',
+                text: 'Entries for apps that didn’t change still point to bundles the browser already has. Only an updated app has a new URL to fetch.',
+              },
+              {
+                lead: 'Same stack as the app.',
+                text: 'The bundles were already served from CloudFront, so the import map is hosted and updated on the same cloud stack rather than through a separate deployment service.',
+              },
         ],
       },
       {
@@ -151,14 +151,14 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'Safeguards',
         bullets: [
-          {
-            lead: 'Registration check.',
-            text: 'The release pipeline blocks the release of any app that isn’t registered with the updater, so a typo or an unregistered app can’t add an entry to production’s map.',
-          },
-          {
-            lead: 'Rollback without a rebuild.',
-            text: 'Old releases stay at their own paths. If a client broke, an engineer could point its entry in the map back to the last good bundle.',
-          },
+              {
+                lead: 'Registration check.',
+                text: 'The release pipeline blocks the release of any app that isn’t registered with the updater, so a typo or an unregistered app can’t add an entry to production’s map.',
+              },
+              {
+                lead: 'Rollback without a rebuild.',
+                text: 'Old releases stay at their own paths. If a client broke, an engineer could point its entry in the map back to the last good bundle.',
+              },
         ],
       },
     ],
@@ -179,12 +179,19 @@ export const contact = {
 export const resumePdf =
   'https://drive.google.com/file/d/1jdKGghlL0t8JoxwfYYijd2nw9DHfvYGQ/view?usp=sharing';
 
+export interface RoleBullet {
+  text: string;
+  /** Slug of a case study to link after the bullet. */
+  caseStudy?: string;
+}
+
 export interface Role {
   title: string;
   org: string;
   where: string;
   dates: string;
-  bullets: { text: string; caseStudy?: string }[];
+  /** Bullet groups; a group with a heading gets a subheading (e.g. Core AI). */
+  groups: { heading?: string; bullets: RoleBullet[] }[];
 }
 
 export const experience: Role[] = [
@@ -193,32 +200,42 @@ export const experience: Role[] = [
     org: 'FloQast',
     where: 'Remote',
     dates: 'Jun 2022 – Present',
-    bullets: [
-      { text: 'Lead engineer for the AI Assistant, guiding product architecture, feature delivery, and operational support.' },
-      { text: "Own the AI UI component layer for the AI Assistant as the team's subject-matter expert." },
-      { text: 'Built Claude SDK, tool-calling, and MCP connector integrations for the AI Assistant.' },
-      { text: 'Cut CI unit-test time ~50%.' },
-      { text: 'Built AI agent skills that validate URL generation across environments.' },
-      { text: "Restructured the team's documentation, indexed for AI-assisted reference." },
-      { text: 'Automated the daily release sign-off, removing a manual step from the release process.' },
-      { text: 'Introduced a hosted AI code-review tool, now adopted for cross-BU code reviews.' },
+    groups: [
       {
-        text: 'Led org-wide artifact promotion for nearly 100 frontend clients across multiple BUs, refactoring baked-in env vars to runtime config and building the CI pipeline template that builds and distributes immutable artifacts.',
-        caseStudy: 'artifact-promotion',
+        heading: 'Core AI',
+        bullets: [
+          { text: 'Lead engineer for the AI Assistant, guiding product architecture, feature delivery, and operational support.' },
+          { text: "Own the AI UI component layer for the AI Assistant as the team's subject-matter expert." },
+          { text: 'Built Claude SDK, tool-calling, and MCP connector integrations for the AI Assistant.' },
+          { text: 'Cut CI unit-test time ~50%.' },
+          { text: 'Built AI agent skills that validate URL generation across environments.' },
+          { text: "Restructured the team's documentation, indexed for AI-assisted reference." },
+          { text: 'Automated the daily release sign-off, removing a manual step from the release process.' },
+          { text: 'Introduced a hosted AI code-review tool, now adopted for cross-BU code reviews.' },
+        ],
       },
       {
-        text: 'Designed a runtime configuration fallback and added end-to-end tests that caught wrong-environment URLs before promotion, preventing failed requests and CSP errors in production.',
-      },
-      { text: 'Built tooling to consolidate nearly 100 client repos into a single monorepo with full git history preserved.' },
-      {
-        text: 'Published a shared URL-generation library replacing duplicated request-URL logic across micro-frontends and libraries, with multi-region, ephemeral-env, and feature-flagged rollback support.',
-      },
-      {
-        text: 'Built CloudFront-hosted import maps centralizing micro-frontend module resolution, plus the promotion step that publishes new builds to the edge.',
-        caseStudy: 'hosted-import-maps',
-      },
-      {
-        text: 'Owned and modernized shared React app templates, migrating builds from webpack 4 to Rsbuild and testing to Vitest.',
+        heading: 'Frontend Platform',
+        bullets: [
+          {
+            text: 'Led org-wide artifact promotion for nearly 100 frontend clients across multiple BUs, refactoring baked-in env vars to runtime config and building the CI pipeline template that builds and distributes immutable artifacts.',
+            caseStudy: 'artifact-promotion',
+          },
+          {
+            text: 'Designed a runtime configuration fallback and added end-to-end tests that caught wrong-environment URLs before promotion, preventing failed requests and CSP errors in production.',
+          },
+          { text: 'Built tooling to consolidate nearly 100 client repos into a single monorepo with full git history preserved.' },
+          {
+            text: 'Published a shared URL-generation library replacing duplicated request-URL logic across micro-frontends and libraries, with multi-region, ephemeral-env, and feature-flagged rollback support.',
+          },
+          {
+            text: 'Built CloudFront-hosted import maps centralizing micro-frontend module resolution, plus the promotion step that publishes new builds to the edge.',
+            caseStudy: 'hosted-import-maps',
+          },
+          {
+            text: 'Owned and modernized shared React app templates, migrating builds from webpack 4 to Rsbuild and testing to Vitest.',
+          },
+        ],
       },
     ],
   },
@@ -227,9 +244,13 @@ export const experience: Role[] = [
     org: 'Microsoft (contract via Amplify Consulting Partners)',
     where: 'Redmond, WA',
     dates: 'Nov 2020 – Jun 2022',
-    bullets: [
+    groups: [
       {
-        text: 'Served as primary engineer for the Azure VM Selection Tool. Refactored TypeScript/React components and resolved legacy issues in the Azure Pricing Calculator.',
+        bullets: [
+          {
+            text: 'Served as primary engineer for the Azure VM Selection Tool. Refactored TypeScript/React components and resolved legacy issues in the Azure Pricing Calculator.',
+          },
+        ],
       },
     ],
   },
@@ -238,10 +259,14 @@ export const experience: Role[] = [
     org: 'Atomic Infotech',
     where: 'Seattle, WA',
     dates: 'May 2019 – Oct 2020',
-    bullets: [
-      { text: 'Built reusable React tools for a retail intranet, working directly with clients and designers to define features.' },
+    groups: [
       {
-        text: 'Developed and refactored Node.js and SQL services, and troubleshot deployment issues on colocated Apache/PHP servers.',
+        bullets: [
+          { text: 'Built reusable React tools for a retail intranet, working directly with clients and designers to define features.' },
+          {
+            text: 'Developed and refactored Node.js and SQL services, and troubleshot deployment issues on colocated Apache/PHP servers.',
+          },
+        ],
       },
     ],
   },
@@ -261,5 +286,19 @@ export const education = [
   { title: 'B.Sc. Geology, geophysics focus', org: 'Western Washington University', dates: 'Dec 2011' },
 ];
 
-export const skills =
-  'TypeScript, JavaScript, React, Redux, single-spa, micro-frontend architecture, Nx, Vite, webpack, Rsbuild, Vitest, Node.js, PostgreSQL, AWS (ECS, Lambda, S3, CloudFront, CloudWatch, Route 53), CI/CD, Git, GitHub, Anthropic Claude SDK, Model Context Protocol (MCP), tool calling, function calling, LLM evaluation, AI UI components';
+export const skills: { label: string; items: string }[] = [
+  {
+    label: 'Frontend',
+    items:
+      'TypeScript, JavaScript, React, Redux, single-spa, micro-frontend architecture, Nx, Vite, webpack, Rsbuild, Vitest',
+  },
+  {
+    label: 'Backend & DevOps',
+    items: 'Node.js, PostgreSQL, AWS (ECS, Lambda, S3, CloudFront, CloudWatch, Route 53), CI/CD, Git, GitHub',
+  },
+  {
+    label: 'AI',
+    items:
+      'Anthropic Claude SDK, Model Context Protocol (MCP), tool calling, function calling, LLM evaluation, AI UI components',
+  },
+];

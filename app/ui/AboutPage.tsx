@@ -18,8 +18,8 @@ export default function AboutPage() {
           </p>
           <p>
             Today I lead engineering for an AI assistant. Before that, I worked on frontend
-            platforms: micro-frontend architecture, shared application templates, and the tooling and
-            delivery systems product teams build on. I bring
+            platforms: micro-frontend architecture, shared application templates, CI/CD, and the developer
+            experience and delivery systems product teams build on. I bring
             the same curiosity to how I build software and work with teams.
           </p>
           <h2 className="v2-visually-hidden">Contact</h2>

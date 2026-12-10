@@ -555,6 +555,16 @@ body:has(.v2) {
 .v2-role-link {
   white-space: nowrap;
 }
+.v2 .v2-role-group {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--muted);
+}
+.v2-skill-group + .v2-skill-group {
+  margin-top: 8px;
+}
 
 @keyframes v2-fade {
   from {
