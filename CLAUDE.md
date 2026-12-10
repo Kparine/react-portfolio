@@ -45,8 +45,9 @@ hydrates without state: the checked project expands (sibling selector) to show i
 project is titled by its name (`title`) with a short `tagline` under it. The artwork is inline SVG
 (`app/ui/art/`), animated and hoverable with CSS only; `prefers-reduced-motion` stops the motion.
 
-The About page credits the portrait "Photo by Paris Gore (@parisgore)" on About;
-keep it.
+The About portrait (`app/ui/img/portrait.jpg`, 800×1200) is credited "Photo by Skye Schillhammer (@skyeride)",
+linked to https://www.instagram.com/skyeride/; keep it. The 2022 site at `/legacy` keeps its own "Image by Paris Gore (@parisgore)" credit. Link previews use `public/og-image.jpg`
+(1200×630 headshot) via `og:image` in `app/ui/meta.ts`.
 
 TypeScript is strict (`noUncheckedIndexedAccess`, `verbatimModuleSyntax`); ESLint uses
 `typescript-eslint` strictTypeChecked. TypeScript is pinned to 6.0.x because typescript-eslint doesn't
@@ -139,7 +140,7 @@ The mockup is a composition reference, not a pixel spec.
   On mobile, the selector goes above the visual and the case-study link stays close to the description.
 - **Case studies:** one URL each. Cover the problem, Kevin's role/scope, one decision and its tradeoff, what shipped, and what changed.
   Support claims with approved screenshots, diagrams, or outcomes.
-- **About:** forest portrait + first-person bio connecting geology/fieldwork to engineering, plus a contact link. Keep the Paris Gore photo credit.
+- **About:** alpine-ridge portrait + first-person bio connecting geology/fieldwork to engineering, plus a contact link.
 - **Résumé:** recent roles first, then education, with a prominent PDF download. Each role lists scope, contributions, outcomes, and a case-study link where available.
 
 **Recommended stack (handoff; superseded by Vite + React 19):** Astro, static routes, case studies as structured Markdown (content collections).

@@ -73,9 +73,12 @@ describe('case study pages', () => {
 });
 
 describe('About page', () => {
-  it('keeps the photo credit and a contact link', () => {
+  it('credits the portrait and has a contact link', () => {
     renderAt('/about', <AboutPage />);
-    expect(screen.getByText('Photo by Paris Gore (@parisgore)')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Skye Schillhammer/ }).getAttribute('href')).toBe(
+      'https://www.instagram.com/skyeride/',
+    );
+    expect(screen.queryByText(/Paris Gore/)).toBeNull();
     expect(screen.getByRole('link', { name: 'Get in touch' }).getAttribute('href')).toMatch(/^mailto:/);
     const img = screen.getByRole('img');
     expect(img.getAttribute('alt')).toMatch(/Kevin Parine/);
@@ -128,5 +131,13 @@ describe('page metadata', () => {
   it('titles pages and lets search engines index them', () => {
     expect(v2Meta('About', 'x')).toContainEqual({ title: 'About · Kevin Parine' });
     expect(v2Meta('About', 'x')).not.toContainEqual(expect.objectContaining({ name: 'robots' }));
+  });
+
+  it('gives link previews an absolute 1200x630 image', () => {
+    const tags = v2Meta('About', 'x');
+    expect(tags).toContainEqual({ property: 'og:image', content: 'https://www.kevinparine.com/og-image.jpg' });
+    expect(tags).toContainEqual({ property: 'og:image:width', content: '1200' });
+    expect(tags).toContainEqual({ property: 'og:image:height', content: '630' });
+    expect(tags).toContainEqual({ name: 'twitter:card', content: 'summary_large_image' });
   });
 });

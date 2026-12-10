@@ -36,8 +36,15 @@ export default function AboutPage() {
           </ul>
         </div>
         <figure className="v2-portrait">
-          <img src={portrait} alt="Kevin Parine smiling in a forest, wearing a teal rain jacket" width={720} height={1065} />
-          <figcaption>Photo by Paris Gore (@parisgore)</figcaption>
+          <img
+            src={portrait}
+            alt="Kevin Parine and a black-and-white dog on an alpine ridge below snow-covered peaks"
+            width={800}
+            height={1200}
+          />
+          <figcaption>
+            Photo by <a href="https://www.instagram.com/skyeride/">Skye Schillhammer (@skyeride)</a>
+          </figcaption>
         </figure>
       </div>
     </Shell>
